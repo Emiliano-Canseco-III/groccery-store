@@ -26,7 +26,9 @@ const inventory = [
  * @param {Item[]} items - array of items
  */
 function logNames(items) {
-  // TODO: use `forEach`
+  items.forEach((Item) => {
+    console.log(Item.name);
+  });
 }
 
 /**
@@ -34,7 +36,9 @@ function logNames(items) {
  * @returns {string[]} an array of item names in all uppercase
  */
 function getUppercaseNames(items) {
-  // TODO: use `map`
+  return items.map((Item) => {
+    return Item.name.toUpperCase();
+  });
 }
 
 /**
@@ -43,7 +47,12 @@ function getUppercaseNames(items) {
  * @returns {Item} - the item in `items` with the given `id`
  */
 function getItemById(items, id) {
-  // TODO: use `find`
+  const foundItem = items.find((item) => item.id === id);
+  if (foundItem === undefined) {
+    return "Item not found!";
+  } else {
+    return foundItem.name;
+  }
 }
 
 /**
@@ -52,7 +61,12 @@ function getItemById(items, id) {
  * @returns {number} the price of the item named `name` if found
  */
 function getItemPriceByName(items, name) {
-  // TODO: use a loop!
+  const foundItem = items.find((item) => item.name === name);
+  if (foundItem === undefined) {
+    return "Item not found!";
+  } else {
+    return foundItem.price;
+  }
 }
 
 /**
@@ -61,7 +75,12 @@ function getItemPriceByName(items, name) {
  * @returns {Item[]} array of items that belong to the given `category`
  */
 function getItemsByCategory(items, category) {
-  // TODO: use `filter`
+  const categoryItems = items.filter((item) => item.category === category);
+  if (categoryItems.length === 0) {
+    return "No items found in this category!";
+  } else {
+    return categoryItems.map((item) => item.name);
+  }
 }
 
 /**
@@ -69,7 +88,9 @@ function getItemsByCategory(items, category) {
  * @returns {number} the total quantity of all items
  */
 function countItems(items) {
-  // TODO: use `reduce`
+  return items.reduce((total, item) => {
+    return total + item.quantity;
+  }, 0);
 }
 
 /**
@@ -77,7 +98,9 @@ function countItems(items) {
  * @returns {number} the cost of all given items
  */
 function getTotalPrice(items) {
-  // TODO: use `reduce`
+  return items.reduce((total, item) => {
+    return total + item.price * item.quantity;
+  }, 0);
 }
 
 // === READ BUT DO NOT CHANGE THE CODE BELOW ===
